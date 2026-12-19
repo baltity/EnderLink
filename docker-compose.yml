@@ -1,0 +1,15 @@
+services:
+  enderlink-manager:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /app/data
+      JWT_SECRET: ${JWT_SECRET}
+      COOKIE_SECURE: "true"
+    volumes:
+      - enderlink-data:/app/data
+volumes:
+  enderlink-data:
