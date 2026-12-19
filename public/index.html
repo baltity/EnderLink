@@ -2,36 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1018"><title>EnderLink — Server Manager</title>
+  <meta name="theme-color" content="#080d16"><meta name="description" content="EnderLink Minecraft server control panel">
+  <title>EnderLink — Control Center</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">E</span><span>EnderLink<small>SERVER NETWORK</small></span></a>
-      <div class="nav-label">WORKSPACE</div>
-      <a class="nav active" href="#"><span>▦</span> Servers</a>
-      <div class="side-bottom"><span class="status-dot"></span> Manager online <small>v0.2.0</small></div>
-    </aside>
-    <main class="main">
-      <header class="topbar"><div><div class="eyebrow">WORKSPACE / SERVERS</div><h1>Server manager</h1></div><div class="user-area"><span id="user-email"></span><button class="ghost" id="logout">Sign out</button></div></header>
-      <section id="auth-view" class="auth-wrap hidden">
-        <div class="auth-card"><div class="brand-mark big">E</div><h2>Welcome to EnderLink</h2><p class="muted">Manage your Minecraft servers from one place.</p>
-          <div class="tabs"><button class="tab selected" data-mode="login">Sign in</button><button class="tab" data-mode="register">Create account</button></div>
-          <form id="auth-form"><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" minlength="10" autocomplete="current-password" required placeholder="At least 10 characters"></label><button class="primary full" id="auth-submit">Sign in</button></form><p id="auth-error" class="error"></p>
-        </div>
-      </section>
-      <section id="dashboard" class="hidden">
-        <div class="welcome-row"><div><h2>Your servers</h2><p class="muted">All your connected Minecraft servers in one place.</p></div><button class="primary" id="add-open">＋ Add server</button></div>
-        <div class="stats"><div class="stat"><span>Total servers</span><strong id="total-count">0</strong></div><div class="stat"><span>Online agents</span><strong id="online-count">0</strong></div><div class="stat"><span>Shared with you</span><strong id="shared-count">0</strong></div></div>
-        <div id="server-list" class="server-list"></div>
-        <div id="empty-state" class="empty hidden"><div class="empty-icon">⌁</div><h3>No servers connected</h3><p class="muted">Add a server to get its pairing token and connect the Windows agent.</p><button class="primary" id="empty-add">Add your first server</button></div>
-      </section>
-      <p id="toast" class="toast"></p>
-    </main>
-  </div>
-  <dialog id="add-dialog"><form id="add-form" class="dialog-form"><button type="button" class="close" data-close>×</button><div class="eyebrow">NEW CONNECTION</div><h2>Add a server</h2><p class="muted">Enter the address players use to reach your Java server.</p><label>Server name<input name="name" required maxlength="48" placeholder="Survival"></label><label>Server hostname<input name="host" required placeholder="play.example.com"></label><label>Java port<input name="port" type="number" min="1" max="65535" value="25565" required></label><button class="primary full">Create server</button></form></dialog>
-  <dialog id="token-dialog"><div class="dialog-form"><button type="button" class="close" data-close>×</button><div class="eyebrow">AGENT PAIRING</div><h2>Connect your server</h2><p class="muted">Copy this token into the EnderLink Agent configuration. It is only shown once.</p><label>Pairing token<textarea id="pairing-token" readonly rows="3"></textarea></label><button class="primary full" id="copy-token">Copy pairing token</button><div class="notice">Keep this token private. Anyone with it can connect an agent to this server.</div></div></dialog>
-  <dialog id="share-dialog"><form id="share-form" class="dialog-form"><button type="button" class="close" data-close>×</button><div class="eyebrow">ACCESS CONTROL</div><h2>Share server</h2><p class="muted">The person must have an EnderLink account first.</p><input type="hidden" name="serverId"><label>Account email<input name="email" type="email" required placeholder="friend@example.com"></label><label>Permission<select name="role"><option value="viewer">Viewer — view status</option><option value="admin">Admin — manage connection</option></select></label><button class="primary full">Share access</button></form></dialog>
-  <script src="/app.js"></script>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="EnderLink home"><span class="brand-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 34 11v18L20 37 6 29V11L20 3Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 14h14v4H17v4h9v4h-9v2h-4V14Z" fill="currentColor"/><path d="M23 14h4v4h-4z" fill="#08111c"/></svg></span><span class="brand-name">enderlink<span>.</span><small>SERVER CONTROL CENTER</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="navigation"><a class="nav-link active" href="#servers"><span class="nav-icon">▦</span> Overview <span class="nav-current"></span></a><a class="nav-link" href="#servers"><span class="nav-icon">◈</span> My servers</a></nav>
+    <div class="sidebar-bottom"><div class="connection-indicator"><i></i><span>Control plane</span><b>ONLINE</b></div><div class="sidebar-foot">EnderLink <span>v0.2.0</span></div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Overview</strong></div><div class="top-actions"><div class="secure-label"><span>✦</span> Secure connection</div><div class="user-chip"><div class="avatar" id="user-avatar">E</div><span id="user-email">Your account</span><button class="logout-button" id="logout" title="Sign out" aria-label="Sign out">↗</button></div></div></header>
+    <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR NETWORK</div><h1>Server overview</h1><p class="subtitle">Your Minecraft worlds, connected in one place.</p></div><button class="primary-button" id="add-open"><span>＋</span> Add server</button></section>
+    <section id="auth-view" class="auth-wrap hidden"><div class="auth-card"><div class="auth-logo">E</div><div class="eyebrow">WELCOME TO ENDERLINK</div><h2>Your servers.<br>One control center.</h2><p class="subtitle">Sign in to manage your Minecraft network.</p><div class="tabs"><button class="tab selected" data-mode="login">Sign in</button><button class="tab" data-mode="register">Create account</button></div><form id="auth-form"><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" minlength="10" autocomplete="current-password" required placeholder="Enter your password"></label><button class="primary-button full" id="auth-submit">Sign in <span>→</span></button></form><p id="auth-error" class="error"></p><div class="auth-foot">Protected by EnderLink account security</div></div></section>
+    <section id="dashboard">
+      <div class="welcome-banner"><div class="banner-copy"><div class="banner-kicker"><span class="pulse-dot"></span> YOUR NETWORK AT A GLANCE</div><h2>Everything connected.<br><em>Nothing out of reach.</em></h2><p>Keep an eye on your Minecraft servers and agent connections.</p></div><div class="banner-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cube"><span> E </span></div><i class="spark spark-a">✦</i><i class="spark spark-b">✧</i></div></div>
+      <div class="section-title-row"><div><h2>Network health</h2><p class="section-subtitle">A live snapshot of your connected servers.</p></div><button class="subtle-button" id="refresh-servers"><span>↻</span> Refresh</button></div>
+      <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Total servers</span><span class="stat-icon blue">◈</span></div><div class="stat-value" id="total-count">0</div><div class="stat-note">In your workspace</div></article><article class="stat-card"><div class="stat-top"><span>Agents online</span><span class="stat-icon green">⌁</span></div><div class="stat-value" id="online-count">0</div><div class="stat-note"><span class="tiny-dot"></span> Reporting status</div></article><article class="stat-card"><div class="stat-top"><span>Shared servers</span><span class="stat-icon violet">♧</span></div><div class="stat-value" id="shared-count">0</div><div class="stat-note">Access granted to you</div></article></div>
+      <div class="section-title-row server-heading" id="servers"><div><h2>Your servers</h2><p class="section-subtitle">Manage connections and access.</p></div><div class="server-tools"><div class="search-box"><span>⌕</span><input id="server-search" type="search" placeholder="Search servers..." aria-label="Search servers"></div></div></div>
+      <div id="server-list" class="server-grid"></div>
+      <div id="empty-state" class="empty-state hidden"><div class="empty-graphic"><span>◈</span><i>+</i></div><h3>Your network starts here</h3><p>No servers have been added yet. Create your first server connection to get started.</p><button class="primary-button" id="empty-add">＋ Add your first server</button></div>
+    </section>
+    <footer class="main-footer"><span>© 2026 EnderLink</span><span>Built for your Minecraft network <b>◆</b></span></footer>
+    <p id="toast" class="toast" role="status"></p>
+  </main>
+</div>
+<dialog id="add-dialog"><form id="add-form" class="dialog-form"><button type="button" class="close" data-close aria-label="Close">×</button><div class="modal-symbol">＋</div><div class="eyebrow">NEW CONNECTION</div><h2>Add a server</h2><p class="modal-description">Give your Minecraft server a name and its Java connection address.</p><label>Server name<input name="name" required maxlength="48" placeholder="My Survival Server"></label><label>Server hostname<input name="host" required placeholder="play.example.com"></label><label>Java port<input name="port" type="number" min="1" max="65535" value="25565" required></label><button class="primary-button full">Create server <span>→</span></button></form></dialog>
+<dialog id="token-dialog"><div class="dialog-form"><button type="button" class="close" data-close aria-label="Close">×</button><div class="modal-symbol green-symbol">⌁</div><div class="eyebrow">AGENT PAIRING</div><h2>Connect your server</h2><p class="modal-description">Use this one-time token when configuring the EnderLink Windows Agent. It will not be shown again.</p><label>Pairing token<textarea id="pairing-token" readonly rows="3"></textarea></label><button class="primary-button full" id="copy-token">Copy pairing token <span>⧉</span></button><div class="security-note">Keep this token private. Anyone with it can connect an agent to this server.</div></div></dialog>
+<dialog id="share-dialog"><form id="share-form" class="dialog-form"><button type="button" class="close" data-close aria-label="Close">×</button><div class="modal-symbol violet-symbol">♧</div><div class="eyebrow">ACCESS CONTROL</div><h2>Share a server</h2><p class="modal-description">Invite someone who already has an EnderLink account.</p><input type="hidden" name="serverId"><label>Account email<input name="email" type="email" required placeholder="friend@example.com"></label><label>Permission level<select name="role"><option value="viewer">Viewer — view server status</option><option value="admin">Admin — manage connection</option></select></label><button class="primary-button full">Share access <span>→</span></button></form></dialog>
+<script src="/app.js"></script>
 </body></html>
