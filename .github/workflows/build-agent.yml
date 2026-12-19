@@ -1,0 +1,41 @@
+name: Build EnderLink Agent
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+    paths:
+      - "agent/**"
+      - ".github/workflows/build-agent.yml"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Publish self-contained Windows agent
+        run: dotnet publish agent/EnderLinkAgent.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+      - name: Include configuration template
+        shell: pwsh
+        run: |
+          @'
+          {
+            "managerUrl": "https://server.enderlink.craby.site",
+            "pairingToken": "PASTE_PAIRING_TOKEN_HERE",
+            "minecraftHost": "127.0.0.1",
+            "minecraftPort": 25565
+          }
+          '@ | Set-Content publish/agent.json
+          @'
+          @echo off
+          EnderLinkAgent.exe
+          pause
+          '@ | Set-Content publish/Start-EnderLink-Agent.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EnderLink-Agent-Windows-x64
+          path: publish/
+          if-no-files-found: error
