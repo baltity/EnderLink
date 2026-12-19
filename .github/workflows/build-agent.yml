@@ -2,10 +2,7 @@ name: Build EnderLink Agent
 on:
   workflow_dispatch:
   push:
-    tags: ["v*"]
-    paths:
-      - "agent/**"
-      - ".github/workflows/build-agent.yml"
+    branches: [main]
 permissions:
   contents: read
 jobs:
