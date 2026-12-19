@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1018"><title>EnderLink — Server Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">E</span><span>EnderLink<small>SERVER NETWORK</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav active" href="#"><span>▦</span> Servers</a>
+      <div class="side-bottom"><span class="status-dot"></span> Manager online <small>v0.2.0</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">WORKSPACE / SERVERS</div><h1>Server manager</h1></div><div class="user-area"><span id="user-email"></span><button class="ghost" id="logout">Sign out</button></div></header>
+      <section id="auth-view" class="auth-wrap hidden">
+        <div class="auth-card"><div class="brand-mark big">E</div><h2>Welcome to EnderLink</h2><p class="muted">Manage your Minecraft servers from one place.</p>
+          <div class="tabs"><button class="tab selected" data-mode="login">Sign in</button><button class="tab" data-mode="register">Create account</button></div>
+          <form id="auth-form"><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" minlength="10" autocomplete="current-password" required placeholder="At least 10 characters"></label><button class="primary full" id="auth-submit">Sign in</button></form><p id="auth-error" class="error"></p>
+        </div>
+      </section>
+      <section id="dashboard" class="hidden">
+        <div class="welcome-row"><div><h2>Your servers</h2><p class="muted">All your connected Minecraft servers in one place.</p></div><button class="primary" id="add-open">＋ Add server</button></div>
+        <div class="stats"><div class="stat"><span>Total servers</span><strong id="total-count">0</strong></div><div class="stat"><span>Online agents</span><strong id="online-count">0</strong></div><div class="stat"><span>Shared with you</span><strong id="shared-count">0</strong></div></div>
+        <div id="server-list" class="server-list"></div>
+        <div id="empty-state" class="empty hidden"><div class="empty-icon">⌁</div><h3>No servers connected</h3><p class="muted">Add a server to get its pairing token and connect the Windows agent.</p><button class="primary" id="empty-add">Add your first server</button></div>
+      </section>
+      <p id="toast" class="toast"></p>
+    </main>
+  </div>
+  <dialog id="add-dialog"><form id="add-form" class="dialog-form"><button type="button" class="close" data-close>×</button><div class="eyebrow">NEW CONNECTION</div><h2>Add a server</h2><p class="muted">Enter the address players use to reach your Java server.</p><label>Server name<input name="name" required maxlength="48" placeholder="Survival"></label><label>Server hostname<input name="host" required placeholder="play.example.com"></label><label>Java port<input name="port" type="number" min="1" max="65535" value="25565" required></label><button class="primary full">Create server</button></form></dialog>
+  <dialog id="token-dialog"><div class="dialog-form"><button type="button" class="close" data-close>×</button><div class="eyebrow">AGENT PAIRING</div><h2>Connect your server</h2><p class="muted">Copy this token into the EnderLink Agent configuration. It is only shown once.</p><label>Pairing token<textarea id="pairing-token" readonly rows="3"></textarea></label><button class="primary full" id="copy-token">Copy pairing token</button><div class="notice">Keep this token private. Anyone with it can connect an agent to this server.</div></div></dialog>
+  <dialog id="share-dialog"><form id="share-form" class="dialog-form"><button type="button" class="close" data-close>×</button><div class="eyebrow">ACCESS CONTROL</div><h2>Share server</h2><p class="muted">The person must have an EnderLink account first.</p><input type="hidden" name="serverId"><label>Account email<input name="email" type="email" required placeholder="friend@example.com"></label><label>Permission<select name="role"><option value="viewer">Viewer — view status</option><option value="admin">Admin — manage connection</option></select></label><button class="primary full">Share access</button></form></dialog>
+  <script src="/app.js"></script>
+</body></html>
