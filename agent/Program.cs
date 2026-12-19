@@ -3,11 +3,11 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 
-const string Version = "0.2.0";
+const string Version = "0.2.1";
 var configPath = Path.Combine(AppContext.BaseDirectory, "agent.json");
 if (!File.Exists(configPath))
 {
-    var template = new { managerUrl = "https://server.enderlink.craby.site", pairingToken = "PASTE_PAIRING_TOKEN_HERE", minecraftHost = "127.0.0.1", minecraftPort = 25565 };
+    var template = new { managerUrl = "https://panel.craby.site", pairingToken = "PASTE_PAIRING_TOKEN_HERE", minecraftHost = "127.0.0.1", minecraftPort = 25565 };
     await File.WriteAllTextAsync(configPath, JsonSerializer.Serialize(template, new JsonSerializerOptions { WriteIndented = true }));
     Console.WriteLine("Created agent.json. Fill in the pairing token and Minecraft address, then restart.");
     return;
@@ -37,27 +37,17 @@ while (!stop.IsCancellationRequested)
         var payload = JsonSerializer.Serialize(new { version = Version, reachable });
         using var content = new StringContent(payload, Encoding.UTF8, "application/json");
         using var response = await http.PostAsync(new Uri(manager, "/api/agent/heartbeat"), content, stop.Token);
-        if (response.IsSuccessStatusCode)
-            Console.WriteLine($"{DateTimeOffset.Now:u} heartbeat sent; Minecraft TCP {(reachable ? "reachable" : "unreachable")}.");
-        else
-            Console.WriteLine($"Manager rejected heartbeat: HTTP {(int)response.StatusCode}. Check pairing token.");
+        if (response.IsSuccessStatusCode) Console.WriteLine($"{DateTimeOffset.Now:u} heartbeat sent; Minecraft TCP {(reachable ? "reachable" : "unreachable")}.");
+        else Console.WriteLine($"Manager rejected heartbeat: HTTP {(int)response.StatusCode}. Check pairing token.");
     }
     catch (OperationCanceledException) when (stop.IsCancellationRequested) { break; }
     catch (Exception ex) { Console.WriteLine($"Connection error: {ex.Message}"); }
     try { await Task.Delay(TimeSpan.FromSeconds(30), stop.Token); }
     catch (OperationCanceledException) { break; }
 }
-
 static async Task<bool> CheckTcp(string host, int port, CancellationToken token)
 {
-    try
-    {
-        using var client = new TcpClient();
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
-        timeout.CancelAfter(TimeSpan.FromSeconds(3));
-        await client.ConnectAsync(host, port, timeout.Token);
-        return client.Connected;
-    }
+    try { using var client = new TcpClient(); using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token); timeout.CancelAfter(TimeSpan.FromSeconds(3)); await client.ConnectAsync(host, port, timeout.Token); return client.Connected; }
     catch { return false; }
 }
 record AgentConfig(string ManagerUrl, string PairingToken, string MinecraftHost, int MinecraftPort);
